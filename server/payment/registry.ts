@@ -149,6 +149,7 @@ const paymentNotifyPaths: Partial<Record<PaymentProviderKind, string>> = {
   STRIPE: "/api/payments/stripe/notify",
   HASHPAY: "/api/payments/hashpay/notify",
   PERPAY: "/api/payments/perpay/notify",
+  MANUAL: "/api/payments/manual/notify",
 };
 
 export function getProviderDefinition(provider: string) {
