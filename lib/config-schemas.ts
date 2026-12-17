@@ -69,7 +69,15 @@ export type PerpayConfig = {
   returnUrl: string;
 };
 
-export type PaymentProviderConfig = AlipayConfig | EpayConfig | BepusdtConfig | StripeConfig | HashpayConfig | PerpayConfig;
+export type ManualConfig = {
+  schemaVersion: 1;
+  qrPayload: string;
+  payeeName: string;
+  notifyUrl: string;
+  returnUrl: string;
+};
+
+export type PaymentProviderConfig = AlipayConfig | EpayConfig | BepusdtConfig | StripeConfig | HashpayConfig | PerpayConfig | ManualConfig;
 
 export type EmailProviderConfig =
   | { kind: "smtp"; host: string; port: number; secure: boolean; username: string; password: string; authType?: "plain" | "login" | "cram-md5"; from: string; fromName?: string; replyTo?: string }
@@ -273,6 +281,18 @@ function requirePerpaySecret(value: unknown, field: string) {
     if (bytes.length !== 32) throw new Error();
   } catch { throw new Error(`Invalid configuration: ${field} must be a 32-byte base64url secret`); }
   return secret;
+}
+
+export function parseManualConfig(json: string): ManualConfig {
+  const value = parseJsonObject(json, "Manual");
+  requireSchemaVersion(value, "schemaVersion");
+  return {
+    schemaVersion: 1,
+    qrPayload: requireString(value.qrPayload, "qrPayload"),
+    payeeName: typeof value.payeeName === "string" ? value.payeeName.trim() : "",
+    notifyUrl: requireUrl(value.notifyUrl, "notifyUrl", true),
+    returnUrl: requireUrl(value.returnUrl, "returnUrl", true),
+  };
 }
 
 export function parsePerpayConfig(json: string): PerpayConfig {

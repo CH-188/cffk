@@ -8,11 +8,12 @@ import {
   parseEpayConfig,
   parseHashpayConfig,
   parsePerpayConfig,
+  parseManualConfig,
   parseStripeConfig,
   type PaymentProviderConfig,
 } from "@/lib/config-schemas";
 
-export type PaymentProviderKind = "ALIPAY" | "EPAY" | "BEPUSDT" | "STRIPE" | "HASHPAY" | "PERPAY";
+export type PaymentProviderKind = "ALIPAY" | "EPAY" | "BEPUSDT" | "STRIPE" | "HASHPAY" | "PERPAY" | "MANUAL";
 export type PaymentChannel = "web" | "wap" | "face_to_face" | "alipay" | "wxpay" | "qqpay";
 
 
@@ -126,6 +127,17 @@ export const paymentProviderDefinitions: Record<PaymentProviderKind, ProviderDef
     fields: [{ key: "baseUrl", label: "PerPay 地址", type: "url", required: true }, { key: "apiSecret", label: "API Secret", type: "password", required: true, secret: true }, { key: "webhookSecret", label: "Webhook Secret", type: "password", required: true, secret: true }, common.notifyUrl, common.returnUrl],
     defaults: { schemaVersion: 1, baseUrl: "", apiSecret: "", webhookSecret: "", notifyUrl: "", returnUrl: "" },
     parseConfig: parsePerpayConfig, getChannels: () => [], createAdapter: (config) => createProviderAdapter("PERPAY", config), callbackResponse: "json",
+    supportedCurrencies: ["CNY"],
+  },
+  MANUAL: {
+    provider: "MANUAL", title: "扫码付款（人工确认）", schemaVersion: 1,
+    fields: [
+      { key: "qrPayload", label: "收款码内容", type: "text", required: true, description: "商家收款二维码解码后的链接或文本，结账页会据此生成付款二维码。" },
+      { key: "payeeName", label: "收款方名称", type: "text", required: false },
+      common.notifyUrl, common.returnUrl,
+    ],
+    defaults: { schemaVersion: 1, qrPayload: "", payeeName: "", notifyUrl: "", returnUrl: "" },
+    parseConfig: parseManualConfig, getChannels: () => ["web"], createAdapter: (config) => createProviderAdapter("MANUAL", config), callbackResponse: "text",
     supportedCurrencies: ["CNY"],
   },
 };
