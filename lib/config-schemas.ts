@@ -290,8 +290,8 @@ export function parseManualConfig(json: string): ManualConfig {
     schemaVersion: 1,
     qrPayload: requireString(value.qrPayload, "qrPayload"),
     payeeName: typeof value.payeeName === "string" ? value.payeeName.trim() : "",
-    notifyUrl: requireUrl(value.notifyUrl, "notifyUrl", true),
-    returnUrl: requireUrl(value.returnUrl, "returnUrl", true),
+    notifyUrl: requirePaymentUrl(value.notifyUrl, "notifyUrl", true),
+    returnUrl: requirePaymentUrl(value.returnUrl, "returnUrl", true),
   };
 }
 
