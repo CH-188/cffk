@@ -448,11 +448,16 @@ export type OrderCloseMaintenanceResult = { scanned: number; closed: number };
 
 export async function closeExpiredPendingOrders(database: D1Database, cutoff: Date, limit = 100, closeableAlipayOrderIds: readonly number[] = []): Promise<OrderCloseMaintenanceResult> {
   const db = createDrizzleDb(database);
+  // MANUAL orders are paid by QR scan and confirmed by the admin by hand, which
+  // can take well over the 30-minute payment window. Never auto-close them:
+  // a closed order can no longer be replenished (补单 requires PENDING/UNPAID),
+  // so a buyer who paid but contacted support late would lose their order.
+  // Abandoned MANUAL orders can still be closed manually from the admin panel.
   const records = await db.select({ id: order.id }).from(order).where(and(
     eq(order.status, "PENDING"),
     eq(order.paymentStatus, "UNPAID"),
     lt(order.createdAt, cutoff),
-    or(sql`${order.paymentProvider} != 'ALIPAY'`, closeableAlipayOrderIds.length ? inArray(order.id, closeableAlipayOrderIds) : sql`0 = 1`),
+    or(sql`${order.paymentProvider} NOT IN ('ALIPAY', 'MANUAL')`, closeableAlipayOrderIds.length ? inArray(order.id, closeableAlipayOrderIds) : sql`0 = 1`),
   )).limit(limit);
   let closed = 0;
   for (const record of records) if ((await closePendingOrder(database, record.id)).closed) closed += 1;
