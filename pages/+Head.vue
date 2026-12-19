@@ -3,6 +3,7 @@
   <link rel="apple-touch-icon" :href="iconUrl" />
   <link v-if="seo.canonicalUrl" rel="canonical" :href="seo.canonicalUrl" />
   <meta v-if="seo.robots" name="robots" :content="seo.robots" />
+  <script v-if="!isPrivatePage" data-goatcounter="https://stats.az666.loc.cc/count" async src="https://stats.az666.loc.cc/count.js"></script>
   <template v-if="!seo.robots">
     <meta property="og:type" :content="seo.ogType" />
     <meta property="og:title" :content="seo.title" />
