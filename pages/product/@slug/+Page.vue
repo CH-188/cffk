@@ -1,5 +1,5 @@
 <template>
-  <main class="flex h-dvh flex-col overflow-hidden bg-muted/30">
+  <main class="glass-shop flex h-dvh flex-col overflow-hidden bg-muted/30">
     <header class="fixed inset-x-0 top-0 z-50 border-b bg-background/95 backdrop-blur"><div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-5"><StorefrontBrand /><PublicNav /></div></header>
     <div class="mt-16 flex min-h-0 flex-1 flex-col overflow-y-auto">
       <section class="mx-auto grid w-full max-w-6xl flex-1 gap-8 px-5 pb-10 pt-10 lg:grid-cols-[minmax(0,1fr)_22rem]">

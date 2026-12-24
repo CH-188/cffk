@@ -145,3 +145,101 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Liquid Glass storefront theme (2026-12-24): blue flowing gradient + frosted
+   glass cards, scoped to .glass-shop page mains only. Admin pages untouched. */
+.glass-shop {
+  --primary: oklch(0.55 0.21 262);
+  --primary-foreground: oklch(0.99 0 0);
+  --ring: oklch(0.65 0.18 262);
+  --muted-foreground: oklch(0.34 0.045 262);
+  --border: oklch(1 0 0 / 55%);
+  background: linear-gradient(130deg, #3d8bff 0%, #6ea8ff 30%, #a78bfa 62%, #e3a6d4 100%);
+  background-size: 220% 220%;
+  animation: glass-flow 22s ease-in-out infinite alternate;
+}
+@keyframes glass-flow {
+  from { background-position: 0% 35%; }
+  to { background-position: 100% 65%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-shop { animation: none; }
+}
+.glass-shop h1,
+.glass-shop h2 {
+  text-shadow: 0 1px 14px rgb(255 255 255 / 50%);
+}
+.glass-shop header {
+  background: rgb(255 255 255 / 42%);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border-bottom: 1px solid rgb(255 255 255 / 55%);
+  box-shadow: 0 4px 24px rgb(31 58 135 / 14%);
+}
+.glass-shop .bg-card,
+.glass-shop .bg-background,
+.glass-shop .bg-muted\/30,
+.glass-shop .bg-secondary {
+  background: rgb(255 255 255 / 52%);
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  border-color: rgb(255 255 255 / 62%);
+  box-shadow: 0 8px 32px rgb(31 58 135 / 16%), inset 0 1px 0 rgb(255 255 255 / 75%);
+}
+.glass-shop .bg-card {
+  border-radius: 1.1rem;
+}
+.glass-shop article.bg-card:hover {
+  box-shadow: 0 14px 40px rgb(31 58 135 / 24%), inset 0 1px 0 rgb(255 255 255 / 80%);
+}
+.glass-shop .bg-muted {
+  background: rgb(255 255 255 / 35%);
+}
+.glass-shop input,
+.glass-shop textarea,
+.glass-shop select {
+  background: rgb(255 255 255 / 68%);
+  border-color: rgb(255 255 255 / 70%);
+}
+.glass-shop article .text-lg {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.glass-shop .text-orange-600 {
+  color: oklch(0.48 0.21 262);
+}
+.dark .glass-shop {
+  --muted-foreground: oklch(0.86 0.03 262);
+  --border: oklch(1 0 0 / 18%);
+  background: linear-gradient(130deg, #123a7d 0%, #1d4e9e 32%, #3b2f7a 65%, #5c2a5e 100%);
+  background-size: 220% 220%;
+}
+.dark .glass-shop h1,
+.dark .glass-shop h2 {
+  text-shadow: 0 1px 14px rgb(0 0 0 / 45%);
+}
+.dark .glass-shop header {
+  background: rgb(16 22 42 / 48%);
+  border-bottom-color: rgb(255 255 255 / 18%);
+}
+.dark .glass-shop .bg-card,
+.dark .glass-shop .bg-background,
+.dark .glass-shop .bg-muted\/30,
+.dark .glass-shop .bg-secondary {
+  background: rgb(18 24 46 / 52%);
+  border-color: rgb(255 255 255 / 20%);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 35%), inset 0 1px 0 rgb(255 255 255 / 22%);
+}
+.dark .glass-shop .bg-muted {
+  background: rgb(255 255 255 / 12%);
+}
+.dark .glass-shop input,
+.dark .glass-shop textarea,
+.dark .glass-shop select {
+  background: rgb(16 22 42 / 62%);
+  border-color: rgb(255 255 255 / 25%);
+}
+.dark .glass-shop .text-orange-600 {
+  color: oklch(0.78 0.14 262);
+}
